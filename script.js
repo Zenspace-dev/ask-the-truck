@@ -19,9 +19,9 @@ async function askTruck() {
         headers: {
             "Content-Type": "application/json"
             },
-            body: JSON.stringify({message: questionBox.value})
+            body: JSON.stringify({message: `${questionBox.value} (Keep the response under 50 words)`,
+            }),
             });
-
             
             const data = await response.json();
             console.log(data);
@@ -32,10 +32,9 @@ async function askTruck() {
             answer.textContent = data.reply;
 
             statusText.textContent = "";
-   
+            questionBox.value = "";
 }catch (error) {
      statusText.textContent = "Can't reach the proxy. Try again in a minute"
     }
- }
-
+}
 askButton.addEventListener("click", askTruck);   
